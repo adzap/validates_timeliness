@@ -275,6 +275,22 @@ To turn them on/off:
 config.ignore_restriction_errors = true
 ```
 
+### Nil Restriction Values
+
+A restriction option may evaluate to nil, such as a method or proc which
+returns nil until the value it compares against has been entered. By default
+this is treated as a restriction error as above, except for `:is_at` which
+fails the validation because no value is equal to nil.
+
+To skip a restriction when its value evaluates to nil:
+```ruby
+# in the setup block
+config.ignore_nil_restrictions = true
+```
+
+A restriction value which is not nil, but is not a date or time, is still a
+restriction error.
+
 ## Extensions
 
 ### Strict Parsing for Select Helpers

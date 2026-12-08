@@ -234,6 +234,66 @@ RSpec.describe ValidatesTimeliness::Validator do
     end
   end
 
+  describe "nil restriction values" do
+    with_config(:ignore_restriction_errors, false)
+
+    let(:person) { Person.new(:birth_date => Date.today, :birth_datetime => nil) }
+
+    describe "when ignore_nil_restrictions is false" do
+      it "should add a restriction error" do
+        Person.validates_date :birth_date, :on_or_after => :birth_datetime
+
+        expect(person).to_not be_valid
+        expect(person.errors[:birth_date].first).to match("Error occurred validating birth_date")
+      end
+
+      it "should fail an :is_at restriction" do
+        Person.validates_date :birth_date, :is_at => :birth_datetime
+
+        expect(person).to_not be_valid
+        expect(person.errors.of_kind?(:birth_date, :is_at)).to be true
+      end
+    end
+
+    describe "when ignore_nil_restrictions is true" do
+      with_config(:ignore_nil_restrictions, true)
+
+      it "should skip a restriction with a nil attribute value" do
+        Person.validates_date :birth_date, :on_or_after => :birth_datetime
+
+        expect(person).to be_valid
+      end
+
+      it "should skip an :is_at restriction with a nil value" do
+        Person.validates_date :birth_date, :is_at => lambda { nil }
+
+        expect(person).to be_valid
+      end
+
+      it "should still check a restriction once its value is present" do
+        Person.validates_date :birth_date, :on_or_after => :birth_datetime
+        person.birth_datetime = Time.now + 1.day
+
+        expect(person).to_not be_valid
+        expect(person.errors.of_kind?(:birth_date, :on_or_after)).to be true
+      end
+
+      it "should still check the restrictions after it" do
+        Person.validates_date :birth_date, :before => lambda { nil }, :on_or_after => lambda { Date.today + 1.day }
+
+        expect(person).to_not be_valid
+        expect(person.errors.of_kind?(:birth_date, :on_or_after)).to be true
+      end
+
+      it "should still add a restriction error for a value that is not a date or time" do
+        Person.validates_date :birth_date, :on_or_after => lambda { 1 }
+
+        expect(person).to_not be_valid
+        expect(person.errors[:birth_date].first).to match("Error occurred validating birth_date")
+      end
+    end
+  end
+
   describe "#format_error_value" do
     describe "default" do
       it 'should format date error value as yyyy-mm-dd' do

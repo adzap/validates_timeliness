@@ -25,7 +25,7 @@ module ValidatesTimeliness
   class << self
     delegate :default_timezone, :default_timezone=, :dummy_date_for_time_type, :dummy_date_for_time_type=, :to => Timeliness
 
-    attr_accessor :extend_orms, :ignore_restriction_errors, :restriction_shorthand_symbols, :use_plugin_parser
+    attr_accessor :extend_orms, :ignore_restriction_errors, :ignore_nil_restrictions, :restriction_shorthand_symbols, :use_plugin_parser
   end
 
   # Extend ORM/ODMs for full support (:active_record).
@@ -33,6 +33,9 @@ module ValidatesTimeliness
 
   # Ignore errors when restriction options are evaluated
   self.ignore_restriction_errors = false
+
+  # Skip a restriction when its option value evaluates to nil
+  self.ignore_nil_restrictions = false
 
   # Shorthand time and date symbols for restrictions
   self.restriction_shorthand_symbols = {
