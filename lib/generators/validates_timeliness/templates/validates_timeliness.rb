@@ -11,6 +11,9 @@ ValidatesTimeliness.setup do |config|
   # Ignore errors when restriction options are evaluated
   # config.ignore_restriction_errors = false
   #
+  # Skip a restriction when its option value evaluates to nil
+  # config.ignore_nil_restrictions = false
+  #
   # Re-display invalid values in date/time selects
   # config.enable_date_time_select_extension!
   #

@@ -72,7 +72,10 @@ module ValidatesTimeliness
     def validate_restrictions(record, attr_name, value, converter)
       @restrictions_to_check.each do |restriction|
         begin
-          restriction_value = converter.type_cast_value(converter.evaluate(options[restriction], record))
+          restriction_value = converter.evaluate(options[restriction], record)
+          next if restriction_value.nil? && ValidatesTimeliness.ignore_nil_restrictions
+
+          restriction_value = converter.type_cast_value(restriction_value)
           valid = value.send(RESTRICTIONS[restriction], restriction_value)
         rescue => e
           unless ValidatesTimeliness.ignore_restriction_errors

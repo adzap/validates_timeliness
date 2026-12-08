@@ -1,3 +1,6 @@
+# Unreleased
+*   Add `ignore_nil_restrictions` config to skip a restriction when its value evaluates to nil
+
 # 8.0.0 [2024-12-31]
 *   Support Rails v8.x
 *   Support passing non-reserved validation options to errors
