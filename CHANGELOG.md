@@ -1,4 +1,4 @@
-# Unreleased
+# 7.2.0 [2026-12-10]
 *   Add `ignore_nil_restrictions` config to skip a restriction when its value evaluates to nil
 
 # 7.1.0 [2024-12-31]
