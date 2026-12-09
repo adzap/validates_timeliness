@@ -1,5 +1,13 @@
 # 8.0.1 [2026-12-08]
 *   Add `ignore_nil_restrictions` config to skip a restriction when its value evaluates to nil
+*   Fix concurrent validations sharing a converter. The converter is now built
+    per validation, so `Validator#converter` is removed and
+    `Validator#validate_restrictions` takes the converter as an argument (ydah)
+*   Fix `strict: true` validations with a failed restriction. They now raise
+    `ActiveModel::StrictValidationFailed` with the restriction message, where
+    before the failure was ignored when `ignore_restriction_errors` was on (ydah)
+*   Remove unneeded `uri` require from the date time select extension
+*   Add Ruby 3.4 to CI
 
 # 8.0.0 [2024-12-31]
 *   Support Rails v8.x
