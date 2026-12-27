@@ -203,6 +203,23 @@ RSpec.describe ValidatesTimeliness::Validator do
 
     with_config(:use_plugin_parser, true)
 
+    it "uses the format returned by a method on the record" do
+      Person.validates_date :birth_date, :format => :date_format
+      record = Person.new(:birth_date => '11-12-1913')
+      allow(record).to receive(:date_format).and_return('dd-mm-yyyy')
+      expect(record).to be_valid
+    end
+
+    it "resolves the format proc for each record" do
+      Person.validates_date :birth_date, :format => lambda { |record| record.date_format }
+      first = Person.new(:birth_date => '11-12-1913')
+      second = Person.new(:birth_date => '11-12-1913')
+      allow(first).to receive(:date_format).and_return('dd-mm-yyyy')
+      allow(second).to receive(:date_format).and_return('yyyy-mm-dd')
+      expect(first).to be_valid
+      expect(second).not_to be_valid
+    end
+
     it "should be valid when value matches format" do
       person.birth_date = '11-12-1913'
       person.valid?
