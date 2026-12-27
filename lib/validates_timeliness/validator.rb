@@ -1,8 +1,11 @@
 require 'active_model'
 require 'active_model/validator'
+require 'active_model/validations/resolve_value'
 
 module ValidatesTimeliness
   class Validator < ActiveModel::EachValidator
+    include ActiveModel::Validations::ResolveValue
+
     attr_reader :type, :attributes
 
     RESTRICTIONS = {
@@ -121,7 +124,7 @@ module ValidatesTimeliness
       ValidatesTimeliness::Converter.new(
         type: @type,
         time_zone_aware: time_zone_aware?(record, attr_name),
-        format: options[:format],
+        format: resolve_value(record, options[:format]),
         ignore_usec: options[:ignore_usec]
       )
     end
